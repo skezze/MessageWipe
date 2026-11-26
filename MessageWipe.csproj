@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AppLanguage Condition="'$(AppLanguage)' == ''">ru</AppLanguage>
+    <DefineConstants Condition="'$(AppLanguage)' == 'en'">$(DefineConstants);ENGLISH_UI</DefineConstants>
+  </PropertyGroup>
+  <Target Name="ValidateAppLanguage" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(AppLanguage)' != 'ru' and '$(AppLanguage)' != 'en'" Text="AppLanguage must be ru or en." />
+  </Target>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="11.3.9" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.9" />
+    <PackageReference Include="WTelegramClient" Version="4.3.1" />
+    <PackageReference Include="Tmds.DBus.Protocol" Version="0.21.3" />
+    <None Update="start.cmd;start.sh" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

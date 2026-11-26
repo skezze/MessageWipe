@@ -1,0 +1,20 @@
+<Project DefaultTargets="Package">
+  <PropertyGroup>
+    <ReleaseDirectory>$(MSBuildThisFileDirectory)bin/releases</ReleaseDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Language Include="ru;en" />
+  </ItemGroup>
+  <Target Name="Package" Outputs="%(Language.Identity)">
+    <PropertyGroup>
+      <LanguageCode>%(Language.Identity)</LanguageCode>
+      <PackageName>MessageWipe-$(LanguageCode)</PackageName>
+      <PublishDirectory>$(ReleaseDirectory)/$(PackageName)</PublishDirectory>
+    </PropertyGroup>
+    <RemoveDir Directories="$(PublishDirectory)" />
+    <Exec WorkingDirectory="$(MSBuildThisFileDirectory)"
+          Command="dotnet publish MessageWipe.csproj -c Release --self-contained false -p:UseAppHost=false -p:AppLanguage=$(LanguageCode) --artifacts-path &quot;$(ReleaseDirectory)/build/$(LanguageCode)&quot; -o &quot;$(PublishDirectory)&quot;" />
+    <ZipDirectory SourceDirectory="$(PublishDirectory)"
+                  DestinationFile="$(ReleaseDirectory)/$(PackageName).zip" Overwrite="true" />
+  </Target>
+</Project>
